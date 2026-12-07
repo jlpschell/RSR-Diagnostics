@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132e2b">
+<title>Ready Set Rentals | Diagnostic Toolbox</title>
+<style>
+:root{color-scheme:light;--ink:#152d29;--green:#146951;--muted:#49615a;--paper:#f5f5ed;--line:#ccd7cb;--white:#fff;--dark:#132e2b;font: 100%/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:var(--green);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}button,input,select,textarea{font:inherit}button,.button{min-height:46px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:7px;padding:.58rem .9rem;font-weight:680;cursor:pointer}button:hover{border-color:var(--green);background:#edf5ed}button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:white}button[aria-pressed=true]:hover,.primary:hover{background:#105741}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #96711d;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1040px;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}header{color:white;background:var(--dark);border-bottom:5px solid #a6d8a4}header .wrap{padding-block:clamp(1.55rem,5vw,3.3rem)}.brand{font-size:.9rem;font-weight:740;letter-spacing:.065em;color:#bce2b8}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(2.05rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.055em;margin:.48rem 0 .65rem}h2{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.15;letter-spacing:-.035em}h3{line-height:1.25}.tagline{color:#d2e4d8;margin:0}.nav-shell{background:#e6ede2;border-bottom:1px solid var(--line)}nav{display:flex;gap:.2rem .9rem;flex-wrap:wrap;padding-block:.4rem}nav a{padding:.48rem .2rem;min-height:44px;display:inline-flex;align-items:center;font-size:.91rem;font-weight:700;text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}nav a[aria-current=page]{border-color:var(--green);color:var(--green)}main{padding-block:1.5rem 2.2rem}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,3vw,1.45rem);margin:.9rem 0}.intro{color:var(--muted);max-width:70ch}.notice{border-left:4px solid #96711d;padding:.75rem .95rem;background:#fbf1d7;margin:0 0 1.35rem;color:#493a18}.row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.spread{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:space-between;align-items:baseline}.spread h2,.spread h3{margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:.85rem}.grid .card{margin:0}.sequence{display:flex;gap:.35rem;justify-content:space-between;list-style:none;padding:0;margin:.9rem 0;max-width:520px}.sequence li{flex:1;text-align:center;color:#164c3d;background:#e6f0e5;border:1px solid var(--line);border-radius:7px;padding:.5rem .15rem;font-weight:750}.sequence small{display:block;font-weight:550}.lamps{display:flex;flex-wrap:wrap;gap:.38rem;margin:.4rem 0}.lamp{display:inline-flex;min-width:52px;justify-content:center;align-items:center;flex-direction:column;font-size:.76rem;font-weight:680;gap:.15rem;padding:.3rem .35rem;border-radius:5px;color:var(--muted)}.lamp i{display:block;width:.72rem;height:.72rem;border-radius:50%;border:1px solid #727d73;background:#eef0e9}.lamp.on{color:#0b5440}.lamp.on i,.lamp[aria-pressed=true] i{background:#49b264;border-color:#196744;box-shadow:0 0 0 2px #c5eccd}.lamp.flash i{background:transparent;border:2px dashed #196744;box-shadow:none}.lamp[aria-pressed=true]{color:white}.list{list-style:none;padding:0;margin:.65rem 0}.list>li{border-bottom:1px solid var(--line);padding:.62rem 0}.list>li:last-child{border-bottom:0}.check{display:flex;gap:.65rem;align-items:flex-start;cursor:pointer;min-height:44px;padding:.3rem 0}.check input{width:1.2em;height:1.2em;accent-color:var(--green);flex:none;margin:.23em 0}.minor{color:var(--muted);font-size:.9rem}.mono,output.code{font-family:ui-monospace,monospace;font-weight:750}output.code{font-size:2.05rem;color:var(--green)}label.field{display:grid;gap:.3rem;font-weight:650;margin:.4rem 0}input:not([type=checkbox]),select,textarea{width:100%;padding:.6rem .7rem;min-height:46px;border:1px solid #a6b6a9;background:white;color:var(--ink);border-radius:6px}textarea{min-height:5rem;resize:vertical}details{margin:.7rem 0}summary{cursor:pointer;font-weight:720;padding:.4rem 0}ol{padding-left:1.35rem}footer{border-top:1px solid var(--line);padding-block:1.1rem;color:var(--muted);font-size:.9rem}.status{margin:.65rem 0 0;min-height:1.5em;color:var(--green)}.record-text{white-space:pre-wrap;overflow-wrap:anywhere}.mode{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem}.mode .lamps{margin:0}.skip{position:absolute;top:-99px}.skip:focus{top:.5rem;background:white;padding:.5rem}button.lamp{min-height:50px}
+</style>
+<style>.status:not(:empty){position:sticky;bottom:.5rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:7px;background:#f1faef;box-shadow:0 2px 8px #132e2b20}.status:empty{display:none}.lamp.on{background:#e4f4e6}.lamp.flash{background:#fff}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to diagnostic tools</a>
+<header><div class="wrap"><div class="brand">READY SET RENTALS</div><h1>Diagnostic Toolbox</h1><p class="tagline">Whirlpool top-load washer · W10740624 Rev B</p></div></header>
+<div class="nav-shell"><nav class="wrap" aria-label="Diagnostic tools"><a href="#start">Quick start</a><a href="#automatic">Automatic</a><a href="#manual">Manual</a><a href="#faults">Fault decoder</a><a href="#troubleshoot">Troubleshoot</a><a href="#records">Repair records</a></nav></div>
+<main class="wrap" id="main">
+<p class="notice"><strong>Match the tech sheet before testing.</strong> For service technicians. Keep the lid interlock intact and disconnect power before inspecting wiring or reaching inside or underneath the washer.</p>
+<section id="start" aria-labelledby="start-title">
+  <h2 id="start-title" tabindex="-1">Enter diagnostic mode</h2>
+  <p class="intro">Start with an empty basket, water and drain connected, and all console lights off. Wait 10 seconds after plugging in. Turn the selector left at least one click to reset.</p>
+  <ol class="sequence" aria-label="Selector turns in order"><li><small>1</small>Right</li><li><small>2</small>Right</li><li><small>3</small>Right</li><li><small>4</small>Left</li><li><small>5</small>Right</li></ol>
+  <p>Turn one click at a time, about half a second apart, and finish within six seconds. All status lights flash together except Lid Lock. If none come on, press Start and retry the entry sequence. If the washer is pumping out, wait for it to finish or hold Start for three seconds to cancel it.</p>
+  <div class="card"><h3>Select a mode</h3><p>Turn the knob until the lights match, then press Start.</p><ul id="modes" class="list"></ul><p class="minor">Hold Start for three seconds to exit service diagnostics. The washer also exits after five minutes of inactivity or when unplugged.</p></div>
+  <details><summary>How to check the console</summary><p>Enter the console test with Rinse and Spin lit. All status lights turn on. Press Start to invert the lights. Each click of the cycle knob toggles Done. On models with extra rotary switches, switches from left to right toggle Sensing, Wash, Rinse, and Spin. Hold Start for three seconds to exit.</p></details>
+  <div class="grid">
+    <article class="card" id="calibration"><h3>Calibration</h3><p>For models without a water-level selector, calibrate after replacing the main control, basket, drive assembly, suspension, motor, or capacitor.</p><p>With power disconnected, verify the splutch cam moves freely. Reassemble the washer, empty and drain the basket, close the lid, then enter diagnostics and select Rinse only. Press Start. Allow about 2–4 minutes, or longer with a porcelain basket. Leave the washer undisturbed until it unlocks and returns to standby.</p><p class="minor">Skip Factory Diagnostics. If you enter it inadvertently, recalibrate.</p></article>
+    <article class="card"><h3>Bench checklist</h3><p class="minor" id="bench-count" aria-live="polite"></p><ul id="bench-list" class="list"></ul><button type="button" id="reset-bench">Reset checklist</button></article>
+  </div>
+</section>
+<section id="automatic" aria-labelledby="automatic-title" hidden>
+  <div class="spread"><h2 id="automatic-title" tabindex="-1">Automatic test</h2><strong id="auto-count" class="minor" aria-live="polite"></strong></div>
+  <p class="intro">Close the lid. Enter diagnostics, select <strong>Spin only</strong>, and press Start. The washer locks the lid in the first step. Let the test run through for a complete check.</p>
+  <div class="card"><h3>Observe each step</h3><p class="minor">Check off the steps you observe. The times are approximate. Pressing Start on the washer skips to the next step.</p><ol id="auto-list" class="list"></ol><button id="reset-auto" type="button">Reset checklist</button></div>
+  <div class="grid"><article class="card"><h3>Pass</h3><div id="pass-lamps"></div><p>All status lights stay on for five seconds.</p></article><article class="card"><h3>Fail</h3><div id="fail-lamps"></div><p>All status lights flash for five seconds. <a href="#faults">Read stored codes</a>.</p></article></div>
+  <label class="field">Record the automatic test result<select id="auto-result"><option value="">Choose a result</option><option>Pass</option><option>Fail</option></select></label>
+</section>
+<section id="manual" aria-labelledby="manual-title" hidden>
+  <h2 id="manual-title" tabindex="-1">Manual tests</h2><p class="intro">Enter diagnostics, select <strong>Spin + Done</strong>, then press Start. Use the knob to select an output. Press Start once to turn it on and again to turn it off. Turn the current output off and wait for motion to stop before moving to the next test.</p>
+  <div class="card"><label class="field">Component to test<select id="manual-select"></select></label><div id="manual-detail"></div><div class="row"><button id="manual-pass" aria-pressed="false">Pass</button><button id="manual-fail" aria-pressed="false">Fail</button><button id="manual-clear">Clear result</button></div></div>
+  <div class="row"><strong id="manual-count" aria-live="polite"></strong><button id="manual-copy">Copy results</button><button id="reset-manual">Reset results</button></div>
+  <article class="card"><h3>What the lights mean</h3><ul><li><strong>Steady selection lights</strong> show the chosen output.</li><li><strong>Flashing selection lights</strong> usually mean the output is commanded on. Open-lid restrictions and reserved positions can also flash.</li><li><strong>Steady Lid Lock</strong> confirms the lock is enabled. Spin and agitation need the lid locked and the basket stopped before activation. Drain the tub before spinning.</li><li>Judge each result by what the component actually does. Active outputs time out after five minutes.</li></ul><p class="minor">Reserved positions in manual mode include Spin + Done, Rinse, Rinse + Done, Rinse + Spin, and Wash alone.</p></article>
+</section>
+<section id="faults" aria-labelledby="faults-title" hidden>
+  <h2 id="faults-title" tabindex="-1">Fault code decoder</h2><p class="intro">Enter diagnostics, select <strong>Done only</strong>, then press Start. Turn the knob right to view up to four stored codes, newest first. Watch a complete repeating pattern.</p>
+  <p class="minor">Expect the F frame (Sensing on), a short dark pause, the E frame (Sensing off), then a longer dark pause. A phone video can help you review both frames.</p>
+  <div class="grid"><article class="card"><h3>First frame · Sensing on</h3><p class="minor">Tap the other lights you saw.</p><div id="fault-frame" class="lamps" role="group" aria-label="First frame lights"></div></article><article class="card"><h3>Second frame · Sensing off</h3><p class="minor">Tap the lights in the second pattern.</p><div id="error-frame" class="lamps" role="group" aria-label="Second frame lights"></div></article></div>
+  <article class="card"><div id="decoded" aria-live="polite"></div><div class="row"><button id="copy-code">Copy code</button><button id="add-code" class="primary">Add to current repair</button><button id="reset-lights">Reset lights</button></div></article>
+  <details><summary>Browse all listed codes</summary><ul class="list" id="code-list"></ul></details>
+  <details><summary>Clear stored codes on the washer</summary><p>Record them first. In fault code mode, rotate to the position where all status lights flash. Hold Start for three seconds to clear the codes and exit. A fault can also age out after five consecutive wash cycles without a recurrence.</p></details>
+</section>
+<section id="troubleshoot" aria-labelledby="troubleshoot-title" hidden>
+  <h2 id="troubleshoot-title" tabindex="-1">Guided troubleshooting</h2><p class="intro">Record any stored codes first. Select what you observed, then work through the checks in order.</p><div class="card"><label class="field">What did the washer do?<select id="symptom"></select></label><div id="symptom-detail"></div></div>
+</section>
+<section id="records" aria-labelledby="records-title" hidden>
+  <h2 id="records-title" tabindex="-1">Repair records</h2><p class="intro">Save this bench session on this device. Records stay in this browser. Export a backup before clearing browser data or switching devices.</p>
+  <form id="record-form" class="card"><div class="grid"><label class="field">Washer model <input name="model" required maxlength="80" placeholder="e.g. WTW5000DW1"></label><label class="field">Unit ID <input name="unit" required maxlength="80"></label></div><label class="field">Fault codes <input name="codes" maxlength="180" placeholder="e.g. F7E5, F9E1"></label><label class="field">Observations <textarea name="notes" maxlength="2500"></textarea></label><label class="field">Repairs performed <textarea name="repairs" maxlength="2500"></textarea></label><p class="minor" id="session-summary"></p><div class="row"><button type="submit" class="primary">Save repair record</button><button type="button" id="new-session">Start new washer</button></div></form>
+  <div class="spread"><h3>Saved records</h3><button id="export">Export JSON backup</button></div><div id="record-list"></div>
+</section>
+<p id="status" class="status" role="status"></p>
+<noscript><p class="notice">Enable JavaScript to use the diagnostic tools and save repair records.</p></noscript>
+</main>
+<footer><div class="wrap">Factory reference · <a href="https://forum.appliancepartspros.com/uploads/short-url/9EM6QfmGOimNpKTfM3qYidHHTYY.pdf">Whirlpool W10740624 Rev B</a> · Diagnostic entry pp. 2–4 · Faults pp. 6–7 · Test tables pp. 8–9</div></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const lights = [['Sensing',16], ['Wash',8], ['Rinse',4], ['Spin',2], ['Done',1], ['Lid Lock',32]];
+const modes = [['Stored fault codes',1,'faults'], ['Automatic test',2,'automatic'], ['Manual test',3,'manual'], ['Calibration',4,'calibration'], ['Console button and light test',6,null]];
+const automatic = [
+  ['Lid locks',1,'1 sec','Listen for the lock to engage.'],
+  ['Cold valve',2,'5 sec','Listen for cold water entering.'],
+  ['Hot valve',3,'5 sec','Listen for hot water entering.'],
+  ['Pause',4,'5 sec','Expect a brief pause.'],
+  ['Second hot fill',5,'5 sec','Listen for the hot valve again.'],
+  ['Second cold fill',6,'5 sec','Listen for the cold valve again.'],
+  ['Both valves',7,'45 sec','Water enters continuously.'],
+  ['Shift to agitation',8,'5–15 sec','Listen for brief movement from the drive.'],
+  ['Agitation',9,'10 sec','Listen for a steady back-and-forth rhythm.'],
+  ['Drain pump',10,'30–40 sec','Listen for the pump and verify water drains.'],
+  ['Shift to spin',11,'5–15 sec','Listen for the drive to change position.'],
+  ['Spin',12,'10 sec','Expect smooth acceleration.'],
+  ['Coast to stop',13,'30 sec–2 min','The basket slows and the lid stays locked until it stops.'],
+  ['Lid unlocks',14,'1 sec','Listen for the lock to release.']
+];
+const manual = [
+  ['Lid lock',0,'Close the lid. Select all four output lights off, then press Start. The Lid Lock light should come on steadily. To unlock, stop all motion, return to this selection, then press Start.','A click followed by a steady Lid Lock light.','Flashing, repeated clicking, or failure to lock or release.','Check the striker for damage and interference. See factory Test 8.'],
+  ['Cold water valve',1,'No lid lock required.','Cold water enters and stops when switched off.','No fill, weak flow, wrong temperature, or water continues entering.','Check the cold tap, hose and screen. See factory Test 2.'],
+  ['Hot water valve',2,'No lid lock required.','Hot water enters and stops when switched off.','No fill, weak flow, wrong temperature, or water continues entering.','Check the hot tap, hose and screen. See factory Test 2.'],
+  ['Drain pump',7,'No lid lock required.','Pump runs and any water present exits the drain hose.','Humming with little or no flow, or a silent pump.','Check the drain hose and pump for a blockage with power disconnected. See factory Test 7.'],
+  ['Low spin',9,'Lock the lid, wait for the basket to stop, and drain the tub before starting. Allow up to 15 seconds for the shifter.','Basket accelerates smoothly to low speed, around 500 RPM.','Motor hums, basket stalls, or acceleration is erratic.','Review basket speed and shifter codes. See factory Tests 3a and 3b.'],
+  ['High spin',10,'Lock the lid, wait for the basket to stop, and drain the tub before starting. Allow up to 15 seconds for the shifter.','Basket accelerates smoothly toward maximum speed.','Failure to accelerate, heavy vibration, or abnormal noise.','Check for mechanical binding or drive trouble. See factory Tests 3a and 3b.'],
+  ['Gentle agitation',11,'Lock the lid and wait for the basket to stop. Allow up to 15 seconds for the shifter.','Gentle alternating movement.','Buzzing, no movement, or movement in just one direction.','Check drive and shifter operation. See factory Tests 3a and 3b.'],
+  ['Heavy agitation',12,'Lock the lid and wait for the basket to stop. Allow up to 15 seconds for the shifter.','Stronger alternating movement than gentle agitation.','Weak movement, grinding, buzzing, or failure to reverse.','Check for binding, then investigate the shifter, capacitor and motor. See factory Tests 3a and 3b.']
+];
+const faults = {
+  F0E0:['No stored fault','Sensing alone followed by a dark interval indicates an empty fault slot.'],
+  F0E2:['Excess suds','Use HE detergent in the recommended amount. Check the pressure hose and look for trapped laundry.'],
+  F0E4:['Rinse water too hot','Check for swapped inlet hoses. See factory Test 5 for temperature sensing.'],
+  F0E5:['Unbalanced load','Redistribute the load and check basket suspension.'],
+  F1E1:['Main control fault','Run the automatic test and use factory Test 1 to verify the control.'],
+  F1E2:['Motor control fault','Check the motor circuit using factory Test 3b.'],
+  F2E1:['Stuck key','Check the console and buttons. See factory Test 4.'],
+  F2E3:['Switch mismatch','Check the console selector using factory Test 4.'],
+  F3E1:['Pressure system fault','Check the pressure hose for leaks, kinks or an obstruction. See factory Test 6.'],
+  F3E2:['Inlet temperature sensor fault','Check the inlet temperature sensor circuit. See factory Test 5.'],
+  F5E1:['Lid switch fault','Check the lid strike and lock bezel. See factory Test 8.'],
+  F5E2:['Lid failed to lock','Look for lint or interference at the strike. See factory Test 8.'],
+  F5E3:['Lid failed to unlock','Check for strike interference. See factory Test 8.'],
+  F5E4:['Lid stayed closed between cycles','Open and close the lid. If the signal still fails, see factory Test 8.'],
+  F7E1:['Basket speed fault','Check the drive, shifter sensor, motor and capacitor. Verify calibration. See factory Test 3.'],
+  F7E5:['Shifter position fault','Check shifter movement and connections. See factory Test 3a.'],
+  F7E6:['Motor circuit fault','Check the motor circuit. See factory Test 3b.'],
+  F7E7:['Motor missed target speed','Check for binding, an uneven load, or weak drive components. See factory Test 3.'],
+  F8E1:['Slow fill or no fill','Check supply taps, inlet screens, drain siphoning and the pressure hose. See factory Test 2.'],
+  F8E3:['Overflow','Check for a stuck valve, pressure hose trouble or a drain installation issue. See factory Tests 2 and 6.'],
+  F8E5:['Hot and cold reversed','Confirm hose routing, then check temperature sensing. See factory Tests 2 and 5.'],
+  F9E1:['Long drain','Check the drain hose, pump and sump for a blockage. Check drain height, excess suds and the pressure hose. See factory Test 7.']
+};
+const symptoms = [
+  ['Motor buzzes and will not start', ['Stop the test and unplug the washer. Keep hands off the impeller and basket during energized testing.', 'Check for binding or an obstruction with power disconnected. If the drive moves freely, a weak capacitor is one possibility.', 'Have a qualified technician follow factory Test 3b to safely discharge and check the capacitor against its rated capacitance, then verify motor and harness condition. Use Test 3a if the shifter fails to change position.', 'After repair, calibrate where applicable and rerun the automatic test.'], 'manual'],
+  ['Agitates but will not spin', ['Record basket-speed and shifter faults. Drain the tub fully.', 'Confirm the lid locks and all other manual outputs are off. Run the low spin test from a stopped basket.', 'If the motor hums then stops, read the new faults and follow factory Test 3 for the shifter, speed sensor or drive.'], 'manual'],
+  ['Water stays in the tub', ['Record any long-drain code. Stop the cycle and disconnect power before inspecting the drain system.', 'Check the drain hose for kinks and verify the installation height. Remove standing water safely before accessing the pump.', 'Reassemble before the manual drain test. If the pump runs without flow, follow factory Test 7.'], 'manual'],
+  ['Washer fills slowly or stays dry', ['Verify both taps are open, hoses are connected correctly, and inlet screens are clear.', 'Run the cold and hot manual valve tests separately.', 'If water enters but the level stays low, check drain siphoning and the pressure system. Follow factory Tests 2 and 6.'], 'manual'],
+  ['Lid does not lock or unlock', ['Stop the test. Wait for basket movement to stop before trying to unlock.', 'With power disconnected, inspect the striker and remove any visible interference. Keep the interlock intact.', 'Run the manual lid-lock test with the washer reassembled. If it fails, use stored faults and factory Test 8.'], 'manual']
+];
+const bench = ['Read and record existing codes', 'Clear stored codes on the washer', 'Run the automatic test', 'Manually test questionable components', 'Retrieve new codes', 'Complete repairs', 'Calibrate where applicable', 'Repeat the automatic test', 'Run a loaded wash cycle'];
+const storageKey = 'rsr-diagnostics-v1';
+const freshSession = () => ({auto:[], bench:[], result:'', manual:{}, fields:{}});
+let data = {session:freshSession(), records:[]};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && Array.isArray(saved.records) && saved.session) data = saved;
+} catch { /* The toolbox can still run when storage is unavailable. */ }
+const session = () => data.session;
+function status(message) { $('status').textContent = message; }
+function persist() {
+  try { localStorage.setItem(storageKey, JSON.stringify(data)); return true; }
+  catch { status('Browser storage is unavailable. Export your records before closing this tab.'); return false; }
+}
+function pattern(mask, options = {}) {
+  const visible = options.visible ?? 31;
+  return '<div class="lamps">' + lights.filter(([, bit]) => visible & bit).map(([name, bit]) => {
+    const on = Boolean(mask & bit);
+    const state = on ? (options.flash ? 'flashing' : 'on') : 'off';
+    return `<span class="lamp ${on ? 'on' : ''} ${options.flash && on ? 'flash' : ''}" aria-label="${name} ${state}" title="${name} ${state}"><i aria-hidden="true"></i>${name}</span>`;
+  }).join('') + '</div>';
+}
+const sections = Array.from(document.querySelectorAll('main > section'));
+const navLinks = Array.from(document.querySelectorAll('nav a'));
+function route(focus = false) {
+  const hash = location.hash.slice(1);
+  const selected = sections.find(section => section.id === hash) ?? sections[0];
+  sections.forEach(section => { section.hidden = section !== selected; });
+  navLinks.forEach(link => link.getAttribute('href') === '#' + selected.id ? link.setAttribute('aria-current','page') : link.removeAttribute('aria-current'));
+  if (focus && hash !== 'main') $(hash === 'calibration' ? 'calibration' : selected.id + '-title').scrollIntoView({block:'start'});
+  if (focus && hash !== 'main' && hash !== 'calibration') $(selected.id + '-title').focus({preventScroll:true});
+  if (selected.id === 'records') renderRecords();
+}
+window.addEventListener('hashchange', () => route(true));
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey || !event.newValue) return;
+  try { data = JSON.parse(event.newValue); syncSession(); } catch { /* Ignore malformed storage changes. */ }
+});
+$('modes').innerHTML = modes.map(([name, mask, link]) => `<li class="mode"><strong>${link ? `<a href="#${link}">${name}</a>` : name}</strong>${pattern(mask)}</li>`).join('');
+$('pass-lamps').innerHTML = pattern(31);
+$('fail-lamps').innerHTML = pattern(31,{flash:true});
+function checklist(kind, items) {
+  $(kind + '-list').innerHTML = items.map((item,i) => {
+    const [name,mask,time,expect] = kind === 'auto' ? item : [item];
+    return `<li><label class="check"><input type="checkbox" data-index="${i}"><span><strong>${kind === 'auto' ? `${i + 1}. ` : ''}${name}</strong>${time ? ` <span class="minor">· ${time}</span><br>${expect}` : ''}</span></label>${time ? pattern(mask | (i < 13 ? 32 : 0), {visible:47}) : ''}</li>`;
+  }).join('');
+  $(kind + '-list').addEventListener('change', event => {
+    const index = Number(event.target.dataset.index);
+    const values = new Set(session()[kind]);
+    if (event.target.checked) values.add(index); else values.delete(index);
+    session()[kind] = [...values];
+    syncChecklist(kind,items.length);
+    persist();
+  });
+  $('reset-' + kind).onclick = () => { session()[kind] = []; syncChecklist(kind,items.length); persist(); };
+}
+function syncChecklist(kind, count) {
+  $(kind + '-list').querySelectorAll('input').forEach(input => { input.checked = session()[kind].includes(Number(input.dataset.index)); });
+  $(kind + '-count').textContent = `${session()[kind].length} of ${count} checked`;
+}
+checklist('auto',automatic);
+checklist('bench',bench);
+$('auto-result').onchange = event => { session().result = event.target.value; persist(); };
+$('manual-select').innerHTML = manual.map(([name], i) => `<option value="${i}">${name}</option>`).join('');
+function renderManual() {
+  const index = Number($('manual-select').value);
+  const [name, mask, setup, expected, abnormal, next] = manual[index];
+  const locked = index >= 4;
+  $('manual-detail').innerHTML = `<p class="minor">Match this console pattern</p>${pattern(mask | (locked ? 32 : 0),{visible:47})}<p><strong>${setup}</strong></p><p><strong>Expected</strong> · ${expected}</p><p><strong>Abnormal</strong> · ${abnormal}</p><p><strong>Check next</strong> · ${next}</p>`;
+  $('manual-pass').setAttribute('aria-pressed',session().manual[name] === 'Pass');
+  $('manual-fail').setAttribute('aria-pressed',session().manual[name] === 'Fail');
+  $('manual-clear').disabled = !session().manual[name];
+  $('manual-count').textContent = `${Object.keys(session().manual).length} of ${manual.length} components recorded`;
+}
+$('manual-select').onchange = renderManual;
+function setManual(result) {
+  const [name] = manual[Number($('manual-select').value)];
+  if (result) session().manual[name] = result; else delete session().manual[name];
+  renderManual();
+  persist();
+}
+$('manual-pass').onclick = () => setManual('Pass');
+$('manual-fail').onclick = () => setManual('Fail');
+$('manual-clear').onclick = () => setManual('');
+$('reset-manual').onclick = () => { session().manual = {}; renderManual(); persist(); };
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); status('Copied.'); }
+  catch {
+    const box = document.createElement('textarea');
+    box.value = text;
+    box.readOnly = true;
+    const active = document.activeElement;
+    $('status').replaceChildren('Select and copy the text below.', box);
+    box.focus();
+    box.select();
+    if (document.execCommand('copy')) { status('Copied.'); active.focus(); }
+  }
+}
+$('manual-copy').onclick = () => copy(manual.map(([name]) => `${name}: ${session().manual[name] ?? 'Unrecorded'}`).join('\n'));
+const frames = {fault:0,error:0};
+for (const frame of Object.keys(frames)) {
+  const group = $(frame + '-frame');
+  group.innerHTML = lights.filter(([,bit]) => bit < 16).map(([name,bit]) => `<button type="button" class="lamp" data-bit="${bit}" aria-pressed="false"><i aria-hidden="true"></i>${name}</button>`).join('');
+  group.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    frames[frame] ^= Number(button.dataset.bit);
+    renderDecoder();
+  });
+}
+const decodedCode = () => `F${frames.fault}E${frames.error}`;
+function renderDecoder() {
+  for (const [frame,mask] of Object.entries(frames)) {
+    $(frame + '-frame').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',Boolean(mask & Number(button.dataset.bit))));
+  }
+  const code = decodedCode();
+  const [title, description] = faults[code] ?? ['Pattern unlisted on this tech sheet','Check both frames again and verify the washer’s tech sheet.'];
+  $('decoded').innerHTML = `<output class="code" aria-label="Decoded code">${code}</output><h3>${title}</h3><p>${description}</p>`;
+  $('add-code').disabled = code === 'F0E0' || !faults[code];
+}
+$('reset-lights').onclick = () => { frames.fault = 0; frames.error = 0; renderDecoder(); };
+$('copy-code').onclick = () => copy([decodedCode(), faults[decodedCode()]?.[0]].filter(Boolean).join(' · '));
+$('add-code').onclick = () => {
+  const codes = new Set((session().fields.codes ?? '').split(/[,;\s]+/).filter(Boolean).map(code => code.toUpperCase()));
+  codes.add(decodedCode());
+  session().fields.codes = [...codes].join(', ');
+  syncForm();
+  if (persist()) status(`${decodedCode()} added to the current repair.`);
+};
+$('code-list').innerHTML = Object.entries(faults).map(([code, [title, description]]) => `<li><strong class="mono">${code}</strong> · <strong>${title}</strong><br>${description}</li>`).join('');
+$('symptom').innerHTML = symptoms.map(([title], i) => `<option value="${i}">${title}</option>`).join('');
+function renderSymptom() {
+  const [, steps, link] = symptoms[Number($('symptom').value)];
+  $('symptom-detail').innerHTML = `<ol>${steps.map(step => `<li>${step}</li>`).join('')}</ol><a href="#${link}">Open manual tests</a>`;
+}
+$('symptom').onchange = renderSymptom;
+const form = $('record-form');
+const fields = ['model','unit','codes','notes','repairs'];
+function syncForm() { fields.forEach(name => { form.elements[name].value = session().fields[name] ?? ''; }); }
+form.addEventListener('input', event => { session().fields[event.target.name] = event.target.value; persist(); });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = Object.fromEntries(fields.map(name => [name,form.elements[name].value.trim()]));
+  const missing = ['model','unit'].find(name => !values[name]);
+  if (missing) { form.elements[missing].focus(); status('Enter the washer model and unit ID.'); return; }
+  data.records.unshift({savedAt:new Date().toISOString(), ...values, automatic:{result:session().result, steps:session().auto.map(index => automatic[index][0])}, manual:{...session().manual}, bench:session().bench.map(index => bench[index])});
+  const saved = persist();
+  renderRecords();
+  if (saved) status('Repair record saved on this device.');
+});
+$('new-session').onclick = () => {
+  if (!confirm('Clear the current bench session and start another washer? Saved records will remain.')) return;
+  data.session = freshSession();
+  $('reset-lights').click();
+  syncSession();
+  if (persist()) status('Ready for the next washer.');
+};
+function renderRecords() {
+  $('session-summary').textContent = `Included from this session · Automatic ${session().result || 'unrecorded'} · ${session().auto.length} steps · ${Object.keys(session().manual).length} manual results · ${session().bench.length} bench checks`;
+  $('export').disabled = !data.records.length;
+  $('record-list').replaceChildren();
+  if (!data.records.length) $('record-list').textContent = 'No saved repair records.';
+  for (const record of data.records) {
+    const item = document.createElement('details');
+    item.className = 'card';
+    const label = document.createElement('summary');
+    label.textContent = `${record.unit} · ${record.model} · ${new Date(record.savedAt).toLocaleString()}`;
+    const body = document.createElement('p');
+    body.className = 'record-text';
+    body.textContent = [`Fault codes: ${record.codes || 'None entered'}`, `Automatic: ${record.automatic.result || 'Unrecorded'}`, `Observed steps: ${record.automatic.steps.join(', ') || 'None recorded'}`, `Manual: ${Object.entries(record.manual).map(pair => pair.join(' — ')).join(', ') || 'None recorded'}`, `Bench checks: ${record.bench.join(', ') || 'None recorded'}`, `Observations: ${record.notes || 'None entered'}`, `Repairs: ${record.repairs || 'None entered'}`].join('\n');
+    const button = document.createElement('button');
+    button.textContent = 'Copy record';
+    button.onclick = () => copy(`${label.textContent}\n${body.textContent}`);
+    item.append(label,body,button);
+    $('record-list').append(item);
+  }
+}
+$('export').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data.records,null,2)],{type:'application/json'}));
+  link.download = 'rsr-repair-records.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+function syncSession() {
+  syncChecklist('auto',automatic.length);
+  syncChecklist('bench',bench.length);
+  $('auto-result').value = session().result;
+  renderManual();
+  syncForm();
+  renderRecords();
+}
+renderDecoder();
+renderSymptom();
+syncSession();
+route();
+</script>
+</body>
+</html>
